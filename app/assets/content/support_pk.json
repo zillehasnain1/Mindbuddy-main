@@ -1,0 +1,47 @@
+{
+  "country": "PK",
+  "countryName": "Pakistan",
+  "schemaVersion": 1,
+  "hoursConfirmed": false,
+  "note": "Every entry starts with lastVerified: null. tools/release_check.sh fails while any is null, because an unverified helpline number is worse than none. The owner must ring each number, confirm it answers and confirm the hours, then set the date.",
+  "emergency": {
+    "name": "Rescue and ambulance",
+    "phone": "1122",
+    "hours": null,
+    "kind": "emergency",
+    "source": "https://ndpakistan.org/get-help-now/",
+    "lastVerified": null,
+    "coverageNote": "Rescue 1122 coverage varies by district. Confirm it operates where students actually are."
+  },
+  "contacts": [
+    {
+      "id": "umang",
+      "name": "Umang mental health helpline",
+      "phone": "0311-7786264",
+      "hours": null,
+      "kind": "helpline",
+      "source": "https://ndpakistan.org/get-help-now/",
+      "lastVerified": null,
+      "hoursNote": "Directories disagree: several say 24/7, one says weekdays 9 to 5. Do not display any hours, and never display 24/7, until the owner confirms them with the helpline itself."
+    },
+    {
+      "id": "police",
+      "name": "Police",
+      "phone": "15",
+      "hours": null,
+      "kind": "emergency",
+      "source": "https://ndpakistan.org/get-help-now/",
+      "lastVerified": null
+    },
+    {
+      "id": "campus-counsellor",
+      "name": null,
+      "phone": null,
+      "hours": null,
+      "kind": "campus",
+      "source": "owner",
+      "lastVerified": null,
+      "ownerNote": "The owner must supply the campus counsellor's name, direct phone number and office hours. Until then this entry is hidden rather than shown with brackets."
+    }
+  ]
+}

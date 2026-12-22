@@ -1,0 +1,66 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Spec §17: no placeholder text, no dead buttons. A left-behind TODO in
+    # shipped code is a warning, not a note.
+    todo: warning
+    deprecated_member_use: error
+    deprecated_member_use_from_same_package: error
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "lib/l10n/generated/**"
+    - "lib/firebase_options.dart"
+    - build/**
+    - android/**
+    - ios/**
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # --- correctness ---
+    always_declare_return_types: true
+    avoid_dynamic_calls: true
+    avoid_slow_async_io: true
+    avoid_type_to_string: true
+    cancel_subscriptions: true
+    close_sinks: true
+    comment_references: true
+    literal_only_boolean_expressions: true
+    no_adjacent_strings_in_list: true
+    test_types_in_equals: true
+    throw_in_finally: true
+    unnecessary_statements: true
+    use_build_context_synchronously: true
+
+    # --- the app's own rules ---
+    # Spec §11 forbids sensitive text in logs. print() bypasses core/logging.dart.
+    avoid_print: true
+    # A relative import inside lib keeps the feature boundaries visible.
+    prefer_relative_imports: true
+    avoid_relative_lib_imports: true
+
+    # --- style, kept consistent so diffs stay small ---
+    always_use_package_imports: false
+    directives_ordering: true
+    prefer_single_quotes: true
+    require_trailing_commas: true
+    sort_child_properties_last: true
+    unawaited_futures: true
+    use_super_parameters: true
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    prefer_final_locals: true
+    prefer_final_in_for_each: true
+    unnecessary_lambdas: true
+    unnecessary_parenthesis: true
+
+    # --- accessibility and copy ---
+    # Every user-visible string belongs in an ARB file (spec §5). The analyzer
+    # cannot check that, so it is a review rule, not a lint.

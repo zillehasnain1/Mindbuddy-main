@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon: Buddy's sprout. Android uses only its shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11,21 L11,13.5 C6.5,13.5 3,10.5 3,5.5 C7.5,5.5 11,8 11.9,11.2 C12.8,7 16.2,4 21,4 C21,9.5 17.5,12.7 13,12.9 L13,21 Z"/>
+</vector>

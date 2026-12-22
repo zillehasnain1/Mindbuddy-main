@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "note": "Bundled chat content (spec §7.4). Two things live here: kind local replies used when the daily limit or the network gets in the way, and the quick replies offered above the input. A bundled reply is always LABELLED on screen as not coming from the AI — never passed off as a model reply.",
+  "fallbackReplies": {
+    "en": {
+      "offline": [
+        "I can't reach my thinking part right now — your phone looks offline. Your message is saved here, and I'll have a proper answer when you're back online.",
+        "No signal on my side at the moment. What you wrote is kept. While you wait, a minute of slow breathing genuinely helps more than it sounds like it should."
+      ],
+      "limit": [
+        "We've used up today's messages. That's a limit on me, not on you — I'll be back tomorrow. Writing it in your journal works too, and nobody reads that but you.",
+        "I'm out of messages for today. Your words are still here. If it would help right now, the Calm Corner works without me."
+      ],
+      "unavailable": [
+        "Something went wrong at my end, not yours. Your message is saved — try again in a moment.",
+        "I couldn't get an answer together just then. Nothing is lost. Try once more, or come back in a bit."
+      ]
+    },
+    "ur": {
+      "offline": [
+        "اِس وقت میں اپنے سوچنے والے حصے تک نہیں پہنچ پا رہا — لگتا ہے فون آف لائن ہے۔ آپ کا پیغام یہیں محفوظ ہے، آن لائن ہوتے ہی میں ٹھیک سے جواب دوں گا۔",
+        "اِس وقت میری طرف سگنل نہیں ہے۔ آپ نے جو لکھا وہ محفوظ ہے۔ اِنتظار کے دوران ایک منٹ کی گہری سانسیں واقعی مدد دیتی ہیں۔"
+      ],
+      "limit": [
+        "آج کے پیغام ختم ہو گئے۔ یہ پابندی مجھ پر ہے، آپ پر نہیں — کل پھر حاضر ہوں گا۔ جرنل میں لکھنا بھی کام آتا ہے، اور اُسے آپ کے سوا کوئی نہیں پڑھتا۔",
+        "آج کے لیے میرے پیغام پورے ہو گئے۔ آپ کے الفاظ یہیں ہیں۔ اگر ابھی کچھ چاہیے تو کام ویلا میرے بغیر بھی چلتا ہے۔"
+      ],
+      "unavailable": [
+        "گڑبڑ میری طرف ہوئی ہے، آپ کی طرف نہیں۔ آپ کا پیغام محفوظ ہے — تھوڑی دیر بعد پھر کوشش کریں۔",
+        "اِس وقت میں جواب نہیں بنا سکا۔ کچھ ضائع نہیں ہوا۔ ایک بار پھر کوشش کریں، یا تھوڑی دیر بعد آئیں۔"
+      ]
+    },
+    "ur-roman": {
+      "offline": [
+        "Abhi main apne sochne wale hisse tak nahi pohnch pa raha — lagta hai phone offline hai. Aap ka message yahin mehfooz hai, online hote hi main theek se jawab dunga.",
+        "Is waqt meri taraf signal nahi hai. Jo aap ne likha wo mehfooz hai. Intezar ke dauran ek minute ki gehri saansein waqai madad deti hain."
+      ],
+      "limit": [
+        "Aaj ke messages khatam ho gaye. Ye pabandi mujh par hai, aap par nahi — kal phir hazir hunga. Journal mein likhna bhi kaam aata hai, aur use aap ke siwa koi nahi parhta.",
+        "Aaj ke liye mere messages poore ho gaye. Aap ke alfaz yahin hain. Agar abhi kuch chahiye to Calm Corner mere baghair bhi chalta hai."
+      ],
+      "unavailable": [
+        "Garbar meri taraf hui hai, aap ki taraf nahi. Aap ka message mehfooz hai — thori der baad phir koshish karein.",
+        "Is waqt main jawab nahi bana saka. Kuch zaya nahi hua. Ek baar phir koshish karein, ya thori der baad aayein."
+      ]
+    }
+  },
+  "quickReplies": {
+    "en": {
+      "any": [
+        { "id": "q-listen", "text": "I just want to be heard" },
+        { "id": "q-talk", "text": "Can we talk about today?" }
+      ],
+      "great": [
+        { "id": "q-good-day", "text": "Today went well" },
+        { "id": "q-keep-it", "text": "How do I keep this going?" }
+      ],
+      "calm": [
+        { "id": "q-steady", "text": "Feeling steady today" },
+        { "id": "q-get-ahead", "text": "Help me use a good day" }
+      ],
+      "meh": [
+        { "id": "q-flat", "text": "Everything feels flat" },
+        { "id": "q-stuck", "text": "I can't get started" },
+        { "id": "q-reset", "text": "Give me a two-minute reset", "route": "/calm/breathing" }
+      ],
+      "low": [
+        { "id": "q-heavy", "text": "Today is heavy" },
+        { "id": "q-homesick", "text": "I miss home" },
+        { "id": "q-breathe-low", "text": "Sit with me for a minute", "route": "/calm/breathing" }
+      ],
+      "stressed": [
+        { "id": "q-too-much", "text": "There's too much due" },
+        { "id": "q-exam", "text": "I'm scared about this exam" },
+        { "id": "q-breathe", "text": "Help me breathe for a minute", "route": "/calm/breathing" }
+      ]
+    },
+    "ur": {
+      "any": [
+        { "id": "q-listen", "text": "بس چاہتا ہوں کوئی سن لے" },
+        { "id": "q-talk", "text": "آج کے بارے میں بات کریں؟" }
+      ],
+      "great": [
+        { "id": "q-good-day", "text": "آج اچھا گزرا" },
+        { "id": "q-keep-it", "text": "یہ سلسلہ کیسے چلتا رہے؟" }
+      ],
+      "calm": [
+        { "id": "q-steady", "text": "آج سکون ہے" },
+        { "id": "q-get-ahead", "text": "اچھے دن کو کام میں کیسے لاؤں؟" }
+      ],
+      "meh": [
+        { "id": "q-flat", "text": "سب پھیکا لگ رہا ہے" },
+        { "id": "q-stuck", "text": "شروع ہی نہیں کر پا رہا" },
+        { "id": "q-reset", "text": "دو منٹ کا ریسیٹ دیں", "route": "/calm/breathing" }
+      ],
+      "low": [
+        { "id": "q-heavy", "text": "آج دل بھاری ہے" },
+        { "id": "q-homesick", "text": "گھر کی یاد آ رہی ہے" },
+        { "id": "q-breathe-low", "text": "ایک منٹ میرے ساتھ بیٹھیں", "route": "/calm/breathing" }
+      ],
+      "stressed": [
+        { "id": "q-too-much", "text": "بہت کچھ سر پر ہے" },
+        { "id": "q-exam", "text": "اِس امتحان سے ڈر لگ رہا ہے" },
+        { "id": "q-breathe", "text": "ایک منٹ سانس لینے میں مدد کریں", "route": "/calm/breathing" }
+      ]
+    },
+    "ur-roman": {
+      "any": [
+        { "id": "q-listen", "text": "Bas chahta hoon koi sun le" },
+        { "id": "q-talk", "text": "Aaj ke baare mein baat karein?" }
+      ],
+      "great": [
+        { "id": "q-good-day", "text": "Aaj acha guzra" },
+        { "id": "q-keep-it", "text": "Ye silsila kaise chalta rahe?" }
+      ],
+      "calm": [
+        { "id": "q-steady", "text": "Aaj sukoon hai" },
+        { "id": "q-get-ahead", "text": "Ache din ko kaam mein kaise laun?" }
+      ],
+      "meh": [
+        { "id": "q-flat", "text": "Sab pheeka lag raha hai" },
+        { "id": "q-stuck", "text": "Shuru hi nahi kar pa raha" },
+        { "id": "q-reset", "text": "Do minute ka reset dein", "route": "/calm/breathing" }
+      ],
+      "low": [
+        { "id": "q-heavy", "text": "Aaj dil bhari hai" },
+        { "id": "q-homesick", "text": "Ghar ki yaad aa rahi hai" },
+        { "id": "q-breathe-low", "text": "Ek minute mere saath baithein", "route": "/calm/breathing" }
+      ],
+      "stressed": [
+        { "id": "q-too-much", "text": "Bohat kuch sar par hai" },
+        { "id": "q-exam", "text": "Is exam se dar lag raha hai" },
+        { "id": "q-breathe", "text": "Ek minute saans lene mein madad karein", "route": "/calm/breathing" }
+      ]
+    }
+  }
+}

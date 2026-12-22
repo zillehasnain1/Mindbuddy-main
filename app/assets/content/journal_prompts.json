@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "note": "Journal prompts (spec §7.5): at least 60, varied by mood. A prompt with an empty 'moods' list suits any day. Nothing here mentions dieting, weight, supplements or medicines, and nothing demands an answer — a prompt is an offer, and the journal works with the prompt ignored.",
+  "prompts": [
+    {
+      "id": "jp-today-shape",
+      "moods": [],
+      "text": "What shape did today have? Busy, slow, flat, full?"
+    },
+    {
+      "id": "jp-one-good",
+      "moods": [],
+      "text": "Name one thing, however small, that went alright today."
+    },
+    {
+      "id": "jp-one-hard",
+      "moods": [],
+      "text": "What was the hardest part of today?"
+    },
+    {
+      "id": "jp-body",
+      "moods": [],
+      "text": "Where in your body do you notice today? Shoulders, jaw, stomach, chest?"
+    },
+    {
+      "id": "jp-tell-someone",
+      "moods": [],
+      "text": "If you could tell one person one thing right now, who and what?"
+    },
+    {
+      "id": "jp-unsaid",
+      "moods": [],
+      "text": "What did you not say today that you wanted to?"
+    },
+    {
+      "id": "jp-tomorrow-one",
+      "moods": [],
+      "text": "What is the one thing tomorrow actually needs from you?"
+    },
+    {
+      "id": "jp-week-so-far",
+      "moods": [],
+      "text": "How has this week been, in three sentences?"
+    },
+    {
+      "id": "jp-energy",
+      "moods": [],
+      "text": "What took your energy today, and what gave some back?"
+    },
+    {
+      "id": "jp-kind",
+      "moods": [],
+      "text": "Was anyone kind to you today? Were you kind to anyone?"
+    },
+    {
+      "id": "jp-noticed",
+      "moods": [],
+      "text": "What did you notice today that you would usually walk past?"
+    },
+    {
+      "id": "jp-proud",
+      "moods": [],
+      "text": "What did you do today that past-you would be surprised by?"
+    },
+    {
+      "id": "jp-avoiding",
+      "moods": [],
+      "text": "What are you avoiding? You don't have to do it. Just name it."
+    },
+    {
+      "id": "jp-enough",
+      "moods": [],
+      "text": "What would 'enough' look like for today?"
+    },
+    {
+      "id": "jp-honest",
+      "moods": [],
+      "text": "If nobody were going to read this — and nobody is — what would you say?"
+    },
+    {
+      "id": "jp-changed",
+      "moods": [],
+      "text": "What has changed since this time last month?"
+    },
+    {
+      "id": "jp-five-years",
+      "moods": [],
+      "text": "Will this matter in five years? In five weeks? In five days?"
+    },
+    {
+      "id": "jp-control",
+      "moods": [],
+      "text": "What part of this is actually yours to carry?"
+    },
+    {
+      "id": "jp-advice",
+      "moods": [],
+      "text": "What would you say to a friend in exactly your situation?"
+    },
+    {
+      "id": "jp-weather",
+      "moods": [],
+      "text": "If today were weather, what weather was it?"
+    },
+    {
+      "id": "jp-great-what",
+      "moods": [
+        "great"
+      ],
+      "text": "What made today good? Be specific — you'll want the details later."
+    },
+    {
+      "id": "jp-great-who",
+      "moods": [
+        "great"
+      ],
+      "text": "Who was part of today being good?"
+    },
+    {
+      "id": "jp-great-keep",
+      "moods": [
+        "great"
+      ],
+      "text": "What would you want to do again tomorrow?"
+    },
+    {
+      "id": "jp-great-credit",
+      "moods": [
+        "great"
+      ],
+      "text": "Which part of today was luck, and which part was you?"
+    },
+    {
+      "id": "jp-great-tell",
+      "moods": [
+        "great"
+      ],
+      "text": "Write it as if you were telling someone who loves you."
+    },
+    {
+      "id": "jp-great-small",
+      "moods": [
+        "great"
+      ],
+      "text": "What tiny thing made you smile today?"
+    },
+    {
+      "id": "jp-great-relief",
+      "moods": [
+        "great"
+      ],
+      "text": "Is something lighter today than it was? What shifted?"
+    },
+    {
+      "id": "jp-calm-steady",
+      "moods": [
+        "calm"
+      ],
+      "text": "What is holding steady for you at the moment?"
+    },
+    {
+      "id": "jp-calm-works",
+      "moods": [
+        "calm"
+      ],
+      "text": "What are you doing that is quietly working?"
+    },
+    {
+      "id": "jp-calm-protect",
+      "moods": [
+        "calm"
+      ],
+      "text": "What would you like to protect about this week?"
+    },
+    {
+      "id": "jp-calm-rest",
+      "moods": [
+        "calm"
+      ],
+      "text": "How do you actually rest? Not scroll — rest."
+    },
+    {
+      "id": "jp-calm-pace",
+      "moods": [
+        "calm"
+      ],
+      "text": "Is this pace one you could keep for a month?"
+    },
+    {
+      "id": "jp-calm-space",
+      "moods": [
+        "calm"
+      ],
+      "text": "What would you do with an unexpected free afternoon?"
+    },
+    {
+      "id": "jp-meh-flat",
+      "moods": [
+        "meh"
+      ],
+      "text": "A flat day. What would make it a fraction less flat?"
+    },
+    {
+      "id": "jp-meh-missing",
+      "moods": [
+        "meh"
+      ],
+      "text": "Is something missing, or is today just quiet?"
+    },
+    {
+      "id": "jp-meh-autopilot",
+      "moods": [
+        "meh"
+      ],
+      "text": "What did you do on autopilot today?"
+    },
+    {
+      "id": "jp-meh-small-want",
+      "moods": [
+        "meh"
+      ],
+      "text": "What do you want right now? Start small."
+    },
+    {
+      "id": "jp-meh-last-good",
+      "moods": [
+        "meh"
+      ],
+      "text": "When did you last feel properly interested in something?"
+    },
+    {
+      "id": "jp-meh-nothing",
+      "moods": [
+        "meh"
+      ],
+      "text": "Nothing much happened. Write that, if that's the truth."
+    },
+    {
+      "id": "jp-meh-body-first",
+      "moods": [
+        "meh"
+      ],
+      "text": "Have you eaten, drunk water, been outside, slept? Start there."
+    },
+    {
+      "id": "jp-low-heavy",
+      "moods": [
+        "low"
+      ],
+      "text": "Today is heavy. What is it made of?"
+    },
+    {
+      "id": "jp-low-when",
+      "moods": [
+        "low"
+      ],
+      "text": "When did it start feeling like this? Was there a moment?"
+    },
+    {
+      "id": "jp-low-alone",
+      "moods": [
+        "low"
+      ],
+      "text": "Are you carrying this alone? Does it have to be alone?"
+    },
+    {
+      "id": "jp-low-gentle",
+      "moods": [
+        "low"
+      ],
+      "text": "What would be the kindest thing you could do for yourself tonight?"
+    },
+    {
+      "id": "jp-low-past",
+      "moods": [
+        "low"
+      ],
+      "text": "Have you felt like this before? What helped last time, even slightly?"
+    },
+    {
+      "id": "jp-low-home",
+      "moods": [
+        "low"
+      ],
+      "text": "What do you miss? Write about it properly."
+    },
+    {
+      "id": "jp-low-small-true",
+      "moods": [
+        "low"
+      ],
+      "text": "One true sentence about today. That's all this needs to be."
+    },
+    {
+      "id": "jp-low-tomorrow",
+      "moods": [
+        "low"
+      ],
+      "text": "What is the smallest version of tomorrow you could manage?"
+    },
+    {
+      "id": "jp-stress-list",
+      "moods": [
+        "stressed"
+      ],
+      "text": "Empty it all onto the page. Every single thing you're carrying."
+    },
+    {
+      "id": "jp-stress-circle",
+      "moods": [
+        "stressed"
+      ],
+      "text": "Of everything you just listed, circle what is actually due this week."
+    },
+    {
+      "id": "jp-stress-first",
+      "moods": [
+        "stressed"
+      ],
+      "text": "What is the very first step? Make it a five-minute one."
+    },
+    {
+      "id": "jp-stress-worst",
+      "moods": [
+        "stressed"
+      ],
+      "text": "What's the worst that happens? And then what?"
+    },
+    {
+      "id": "jp-stress-help",
+      "moods": [
+        "stressed"
+      ],
+      "text": "Who could take one thing off this list, if you asked?"
+    },
+    {
+      "id": "jp-stress-body",
+      "moods": [
+        "stressed"
+      ],
+      "text": "What is your body doing right now? Breathe out slowly and write."
+    },
+    {
+      "id": "jp-stress-enough",
+      "moods": [
+        "stressed"
+      ],
+      "text": "What have you already done today? Count it honestly."
+    },
+    {
+      "id": "jp-stress-after",
+      "moods": [
+        "stressed"
+      ],
+      "text": "What will you do on the day after all of this is over?"
+    },
+    {
+      "id": "jp-exam-prep",
+      "moods": [
+        "stressed",
+        "meh"
+      ],
+      "text": "What do you actually know already? Start with that, not the gaps."
+    },
+    {
+      "id": "jp-exam-after",
+      "moods": [],
+      "text": "How did it feel? Not how did you do — how did it feel?"
+    },
+    {
+      "id": "jp-compare",
+      "moods": [
+        "low",
+        "meh"
+      ],
+      "text": "Whose progress are you measuring yourself against, and is that fair?"
+    },
+    {
+      "id": "jp-money",
+      "moods": [],
+      "text": "Is money part of today's weight? Write it down plainly."
+    },
+    {
+      "id": "jp-faith",
+      "moods": [],
+      "text": "Is there anything you'd want to say that isn't to a person?"
+    },
+    {
+      "id": "jp-sleep",
+      "moods": [],
+      "text": "How did you sleep, and what was your head doing at 1am?"
+    },
+    {
+      "id": "jp-friendship",
+      "moods": [],
+      "text": "Which friendship here is actually working? What makes it work?"
+    },
+    {
+      "id": "jp-future-self",
+      "moods": [],
+      "text": "Write a few lines to yourself in six months. What should they know about now?"
+    },
+    {
+      "id": "jp-letting-go",
+      "moods": [],
+      "text": "What are you ready to stop carrying?"
+    },
+    {
+      "id": "jp-home-call",
+      "moods": [],
+      "text": "What would you tell your family if you knew they'd just listen?"
+    }
+  ]
+}

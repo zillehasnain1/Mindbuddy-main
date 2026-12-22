@@ -1,0 +1,203 @@
+rules_version = '2';
+
+// MindBuddy Firestore security rules (spec §11).
+//
+// Deny by default. A user may read and write only under their own uid, only
+// with a verified email address, and only data that passes a shape check: known
+// moods, numbers in range, lists within length, ciphertext within size, and no
+// unknown fields.
+//
+// These rules are the real privacy boundary. The client's own checks are a
+// convenience; this is what actually stops one account reading another's.
+//
+// Covered by emulator tests in test/. Run `npm test` before deploying.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- helpers -------------------------------------------------------
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Spec §11: a verified email address is required for every read and write.
+    // An unverified account can sign in, but can touch nothing.
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return verified() && request.auth.uid == uid;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Only the listed keys may appear, and the listed required keys must.
+    function shapeOk(required, optional) {
+      return incoming().keys().hasAll(required)
+          && incoming().keys().hasOnly(required.concat(optional));
+    }
+
+    // An encrypted blob, as written by core/crypto (spec §11):
+    // {v, nonce, ciphertext, mac}. The document path is the associated data, so
+    // a blob moved to another path will not decrypt — but the rules still check
+    // the shape and a size cap, so a client cannot park megabytes here.
+    function isCiphertext(blob, maxBytes) {
+      return blob is map
+          && blob.keys().hasOnly(['v', 'nonce', 'ciphertext', 'mac'])
+          && blob.keys().hasAll(['v', 'nonce', 'ciphertext', 'mac'])
+          && blob.v is int
+          && blob.nonce is string && blob.nonce.size() <= 64
+          && blob.mac is string && blob.mac.size() <= 64
+          && blob.ciphertext is string && blob.ciphertext.size() <= maxBytes;
+    }
+
+    function isMood(value) {
+      return value in ['great', 'calm', 'meh', 'low', 'stressed'];
+    }
+
+    // yyyy-MM-dd, so travelling does not shift which day an entry belongs to.
+    function isLocalDate(value) {
+      return value is string && value.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isTags(value) {
+      return value is list && value.size() <= 10;
+    }
+
+    // ---- the profile ---------------------------------------------------
+
+    // The known fields of the profile document. Anything else is refused, so a
+    // client cannot park extra data here — a date of birth, say — in a field
+    // the app does not read (spec §11).
+    function profileShapeOk() {
+      return shapeOk(
+        ['ageConfirmed', 'schemaVersion', 'updatedAt'],
+        [
+          'nickname', 'consent', 'locale', 'chatLanguage', 'theme', 'reminder',
+          'universityId', 'semesterEnd', 'keyCreatedAt', 'createdAt'
+        ]
+      );
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      // ageConfirmed must be true to create a profile at all (spec §7.1).
+      // Only the flag is stored — never a date of birth and never an age.
+      allow create: if isOwner(uid)
+                    && profileShapeOk()
+                    && incoming().ageConfirmed == true
+                    && incoming().schemaVersion is int;
+
+      allow update: if isOwner(uid)
+                    && profileShapeOk()
+                    && incoming().ageConfirmed == true
+                    // The flag cannot be flipped back once set.
+                    && resource.data.ageConfirmed == true;
+
+      // Account deletion walks the subcollections and then removes this
+      // document (spec §11), so the owner may delete it.
+      allow delete: if isOwner(uid);
+
+      // ---- check-ins ---------------------------------------------------
+      // Mood, stress, sleep and tags are stored in the clear: the owner of the
+      // project can read them, and the privacy screen says so. The note is
+      // encrypted.
+      match /checkins/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && shapeOk(
+               ['at', 'localDate', 'tz', 'mood', 'createdAt', 'updatedAt'],
+               ['stress', 'sleepHours', 'tags', 'note']
+             )
+          && isMood(incoming().mood)
+          && isLocalDate(incoming().localDate)
+          && incoming().tz is string && incoming().tz.size() <= 64
+          && (!incoming().keys().hasAny(['stress'])
+              || (incoming().stress is int
+                  && incoming().stress >= 0 && incoming().stress <= 10))
+          && (!incoming().keys().hasAny(['sleepHours'])
+              || (incoming().sleepHours is number
+                  && incoming().sleepHours >= 0 && incoming().sleepHours <= 24))
+          && (!incoming().keys().hasAny(['tags']) || isTags(incoming().tags))
+          && (!incoming().keys().hasAny(['note'])
+              || isCiphertext(incoming().note, 4096));
+      }
+
+      // ---- journal -------------------------------------------------------
+      // Everything the user wrote is inside the encrypted payload. Firestore
+      // holds ciphertext only, which is what lets the app say
+      // "Only you can see this" (spec §11).
+      match /journal/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && shapeOk(['localDate', 'payload', 'createdAt', 'updatedAt'], [])
+          && isLocalDate(incoming().localDate)
+          && isCiphertext(incoming().payload, 262144);
+      }
+
+      // ---- Future Me letters ---------------------------------------------
+      match /letters/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && shapeOk(['openRule', 'payload', 'createdAt'], ['openOn', 'openedAt'])
+          && incoming().openRule in ['date', 'hardDay']
+          && isCiphertext(incoming().payload, 65536);
+      }
+
+      // ---- chat ------------------------------------------------------------
+      match /chat/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && shapeOk(['at', 'payload'], [])
+          && isCiphertext(incoming().payload, 16384);
+        // A sent message is not edited.
+        allow update: if false;
+      }
+
+      // ---- burnout check ---------------------------------------------------
+      // Answers and scores are both inside the payload. A score is a screening
+      // result, not a diagnosis, and it is nobody's business but the user's.
+      match /burnout/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && shapeOk(['completedAt', 'payload'], [])
+          && isCiphertext(incoming().payload, 16384);
+        allow update: if false;
+      }
+
+      // ---- exams -----------------------------------------------------------
+      match /exams/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && shapeOk(['title', 'at', 'type', 'createdAt'], [])
+          && incoming().title is string
+          && incoming().title.size() > 0 && incoming().title.size() <= 120
+          && incoming().at is timestamp
+          && incoming().type is string && incoming().type.size() <= 32;
+      }
+
+      // ---- completed exercises ----------------------------------------------
+      match /exercises/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && shapeOk(['exercise', 'at', 'seconds'], ['helped'])
+          && incoming().exercise is string && incoming().exercise.size() <= 64
+          && incoming().at is timestamp
+          && incoming().seconds is int
+          && incoming().seconds >= 0 && incoming().seconds <= 86400
+          && (!incoming().keys().hasAny(['helped']) || incoming().helped is bool);
+      }
+    }
+
+    // Anything not matched above is denied. There is no collection the
+    // university, or anyone else, can read (spec §11).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

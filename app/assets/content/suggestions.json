@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "note": "Suggestions engine content (spec §10). Local rules only, no AI. Nothing here mentions dieting, weight, supplements or medicines, by rule. 'route' is a screen that does the thing; a suggestion with no route is words only, and the card shows no button for a feature that is not built.",
+  "suggestions": [
+    {
+      "id": "support-helpline",
+      "kind": "support",
+      "title": "Talk to a real person",
+      "text": "You don't have to explain everything, or be in a crisis to call. There are people whose whole job is to listen.",
+      "route": "/support"
+    },
+    {
+      "id": "support-counsellor",
+      "kind": "support",
+      "title": "Your campus counsellor",
+      "text": "It's been a heavy stretch. A counsellor at your university can talk this through with you, and it's free.",
+      "route": "/support"
+    },
+    {
+      "id": "support-someone-near",
+      "kind": "support",
+      "title": "Someone who knows you",
+      "text": "Is there one person you'd feel alright telling? Not the whole of it. Just that today was hard.",
+      "route": "/support"
+    },
+
+    {
+      "id": "breathe-60-second",
+      "kind": "breathing",
+      "title": "Sixty seconds of breathing",
+      "text": "In for four, out for six, for one minute. Longer out than in is the part that settles you.",
+      "minutes": 1,
+      "route": "/calm/breathing"
+    },
+    {
+      "id": "breathe-box",
+      "kind": "breathing",
+      "title": "Box breathing",
+      "text": "In four, hold four, out four, hold four. Follow Buddy and let your shoulders drop.",
+      "minutes": 3,
+      "route": "/calm/breathing"
+    },
+    {
+      "id": "breathe-before-paper",
+      "kind": "breathing",
+      "title": "Before you walk in",
+      "text": "Three slow breaths outside the hall. Your hands will steady before your head does — that's normal.",
+      "minutes": 1,
+      "tags": ["exams"],
+      "route": "/calm/breathing"
+    },
+    {
+      "id": "breathe-long-exhale",
+      "kind": "breathing",
+      "title": "Longer out than in",
+      "text": "Breathe out for twice as long as you breathe in, six times. That's the whole exercise.",
+      "minutes": 2,
+      "moods": ["stressed"],
+      "route": "/calm/breathing"
+    },
+    {
+      "id": "breathe-grounding-5",
+      "kind": "breathing",
+      "title": "Five senses",
+      "text": "Name five things you can see, four you can hear, three you can touch. It pulls you out of the spiral.",
+      "minutes": 3,
+      "moods": ["stressed", "low"],
+      "route": "/calm/grounding"
+    },
+    {
+      "id": "breathe-hands-warm",
+      "kind": "breathing",
+      "title": "Warm your hands",
+      "text": "Hold a warm cup and breathe out slowly over it. Nothing clever — it just works.",
+      "minutes": 2
+    },
+    {
+      "id": "breathe-night",
+      "kind": "breathing",
+      "title": "Slow breathing in the dark",
+      "text": "Lying down, breathe out slowly and let the bed take your weight. You don't have to fall asleep for this to help.",
+      "minutes": 4,
+      "timeOfDay": "night",
+      "route": "/calm/breathing"
+    },
+
+    {
+      "id": "plan-one-thing",
+      "kind": "planning",
+      "title": "Pick the one thing",
+      "text": "Out of everything, which single thing would make tomorrow easier? Only that one. The rest can wait.",
+      "minutes": 5,
+      "moods": ["stressed", "meh"]
+    },
+    {
+      "id": "plan-twenty-minutes",
+      "kind": "planning",
+      "title": "Twenty minutes, then stop",
+      "text": "Set a timer for twenty minutes on the thing you're avoiding. When it goes off you're allowed to stop.",
+      "minutes": 20,
+      "route": "/calm/focus",
+      "tags": ["assignments", "exams"]
+    },
+    {
+      "id": "plan-break-it-down",
+      "kind": "planning",
+      "title": "Make it smaller",
+      "text": "Write the task down, then split it until the first step takes five minutes. Start there.",
+      "minutes": 10,
+      "tags": ["assignments", "group_project"]
+    },
+    {
+      "id": "plan-bag-tonight",
+      "kind": "planning",
+      "title": "Pack it tonight",
+      "text": "Pen, ID card, calculator, water. Done tonight, it's one less thing your morning has to hold.",
+      "minutes": 5,
+      "tags": ["exams"],
+      "timeOfDay": "evening"
+    },
+    {
+      "id": "plan-ask-for-extension",
+      "kind": "planning",
+      "title": "Ask about the deadline",
+      "text": "Asking early is normal and teachers would rather know. One short, plain email.",
+      "minutes": 10,
+      "tags": ["assignments"]
+    },
+    {
+      "id": "plan-group-message",
+      "kind": "planning",
+      "title": "Say what you'll take",
+      "text": "In the group chat, name the one part you'll do and by when. Clear beats fair, for now.",
+      "minutes": 5,
+      "tags": ["group_project"]
+    },
+    {
+      "id": "plan-tomorrow-list",
+      "kind": "planning",
+      "title": "Empty your head onto paper",
+      "text": "Write down everything you're carrying, then circle the three that are actually for tomorrow.",
+      "minutes": 10,
+      "timeOfDay": "evening"
+    },
+    {
+      "id": "plan-money-week",
+      "kind": "planning",
+      "title": "One week at a time",
+      "text": "Work out what this week needs, not the whole month. The month is too big to look at today.",
+      "minutes": 15,
+      "tags": ["money"]
+    },
+
+    {
+      "id": "talk-buddy-about-today",
+      "kind": "talk",
+      "title": "Tell me about today",
+      "text": "I'm here, and I'm not going to tell you to think positive. Say it however it comes out.",
+      "minutes": 5,
+      "route": "/chat"
+    },
+    {
+      "id": "talk-buddy-unstuck",
+      "kind": "talk",
+      "title": "Think out loud with me",
+      "text": "Sometimes the knot comes undone just from saying it to someone. Even to me.",
+      "minutes": 5,
+      "moods": ["low", "meh", "stressed"],
+      "route": "/chat"
+    },
+    {
+      "id": "talk-write-it-down",
+      "kind": "talk",
+      "title": "Write it down instead",
+      "text": "If saying it out loud is too much, write it. Nobody reads your journal but you.",
+      "minutes": 10,
+      "route": "/journal/new"
+    },
+    {
+      "id": "talk-name-the-feeling",
+      "kind": "talk",
+      "title": "Give it a name",
+      "text": "Tired, lonely, angry, flat? Naming it takes some of its size away. You can tell me which.",
+      "minutes": 3,
+      "moods": ["low", "meh"],
+      "route": "/chat"
+    },
+    {
+      "id": "talk-homesick",
+      "kind": "talk",
+      "title": "Missing home isn't weakness",
+      "text": "It's just love with nowhere to go today. Tell me about home, or call them.",
+      "minutes": 5,
+      "tags": ["homesick", "hostel"],
+      "route": "/chat"
+    },
+
+    {
+      "id": "connect-one-message",
+      "kind": "connect",
+      "title": "Message one person",
+      "text": "Not a long one. \"Hey, today was rough\" is a complete message.",
+      "minutes": 2,
+      "moods": ["low", "stressed"]
+    },
+    {
+      "id": "connect-call-home",
+      "kind": "connect",
+      "title": "Call home",
+      "text": "Ten minutes of someone else's ordinary day. You don't have to tell them anything is wrong.",
+      "minutes": 10,
+      "tags": ["family", "homesick"]
+    },
+    {
+      "id": "connect-sit-with-someone",
+      "kind": "connect",
+      "title": "Sit near people",
+      "text": "The canteen, the library, the steps. Being around people counts even when you don't talk.",
+      "minutes": 20,
+      "moods": ["low"]
+    },
+    {
+      "id": "connect-walk-with-friend",
+      "kind": "connect",
+      "title": "Ask someone to walk with you",
+      "text": "Walking side by side is easier than sitting face to face when you don't feel like talking.",
+      "minutes": 20,
+      "tags": ["friends"]
+    },
+    {
+      "id": "connect-reply-to-the-one",
+      "kind": "connect",
+      "title": "Answer the message you've been avoiding",
+      "text": "The one you've left on read for days. A late reply is better than the weight of owing it.",
+      "minutes": 5
+    },
+    {
+      "id": "connect-thank-someone",
+      "kind": "connect",
+      "title": "Tell someone they helped",
+      "text": "Think of one person who made this week lighter and say so. It gives twice.",
+      "minutes": 5,
+      "moods": ["great", "calm"]
+    },
+
+    {
+      "id": "wind-screens-down",
+      "kind": "windDown",
+      "title": "Put the phone across the room",
+      "text": "Not under your pillow. Across the room, on the charger. Future you will thank you.",
+      "minutes": 1,
+      "timeOfDay": "night",
+      "tags": ["sleep"]
+    },
+    {
+      "id": "wind-three-minutes",
+      "kind": "windDown",
+      "title": "Three minutes to wind down",
+      "text": "Lights low, slow breathing, nothing to achieve. A soft landing into sleep.",
+      "minutes": 3,
+      "timeOfDay": "night",
+      "route": "/calm/wind-down"
+    },
+    {
+      "id": "wind-tomorrow-on-paper",
+      "kind": "windDown",
+      "title": "Park tomorrow on paper",
+      "text": "Write the worry down so your head can stop rehearsing it at 2am. It'll still be there in the morning.",
+      "minutes": 5,
+      "timeOfDay": "evening",
+      "route": "/journal/new"
+    },
+    {
+      "id": "wind-same-time",
+      "kind": "windDown",
+      "title": "Aim for the same hour",
+      "text": "Going to bed at roughly the same time does more than one long catch-up sleep at the weekend.",
+      "tags": ["sleep"],
+      "timeOfDay": "evening"
+    },
+    {
+      "id": "wind-dark-and-quiet",
+      "kind": "windDown",
+      "title": "Darker and quieter",
+      "text": "Curtains, lights off, one less tab open. Your body takes the hint.",
+      "minutes": 2,
+      "timeOfDay": "night"
+    },
+    {
+      "id": "wind-no-study-in-bed",
+      "kind": "windDown",
+      "title": "Keep the bed for sleeping",
+      "text": "Studying in bed teaches your body that bed is for being alert. Move to a chair if you can.",
+      "tags": ["sleep", "exams"]
+    },
+
+    {
+      "id": "rest-twenty-minute-lie-down",
+      "kind": "rest",
+      "title": "Twenty minutes flat",
+      "text": "Not a nap you have to fall into. Just lying down with your eyes shut, timer on.",
+      "minutes": 20,
+      "timeOfDay": "afternoon"
+    },
+    {
+      "id": "rest-eyes-closed",
+      "kind": "rest",
+      "title": "Close your eyes for five",
+      "text": "Between classes, in the library, on the bus. Five minutes of nothing is still rest.",
+      "minutes": 5
+    },
+    {
+      "id": "rest-step-outside",
+      "kind": "rest",
+      "title": "Go and stand outside",
+      "text": "Daylight on your face for ten minutes. It helps tonight's sleep more than tonight's effort will.",
+      "minutes": 10,
+      "tags": ["outdoors"],
+      "timeOfDay": "morning"
+    },
+    {
+      "id": "rest-slow-cup",
+      "kind": "rest",
+      "title": "One slow cup of chai",
+      "text": "Sitting down, not walking. Phone face down. The whole cup.",
+      "minutes": 10
+    },
+
+    {
+      "id": "reset-stand-and-stretch",
+      "kind": "reset",
+      "title": "Stand up and stretch",
+      "text": "Reach up, roll your shoulders back, look out of a window. Sixty seconds.",
+      "minutes": 1
+    },
+    {
+      "id": "reset-tidy-one-surface",
+      "kind": "reset",
+      "title": "Clear one surface",
+      "text": "Your desk, not your room. One surface is enough to make the day feel less stuck.",
+      "minutes": 5,
+      "moods": ["meh", "low"]
+    },
+    {
+      "id": "reset-walk-around-block",
+      "kind": "reset",
+      "title": "Once around outside",
+      "text": "A short walk with no destination. Flat days shift when the scenery does.",
+      "minutes": 15,
+      "moods": ["meh", "low"],
+      "tags": ["outdoors"]
+    },
+    {
+      "id": "reset-cold-water",
+      "kind": "reset",
+      "title": "Cold water on your face",
+      "text": "Old trick, still works. Especially when you've been staring at the same page for an hour.",
+      "minutes": 1
+    },
+    {
+      "id": "reset-change-rooms",
+      "kind": "reset",
+      "title": "Work somewhere else",
+      "text": "Same task, different room. The library, the canteen, a friend's table.",
+      "minutes": 10,
+      "moods": ["meh"],
+      "tags": ["assignments", "classes"]
+    },
+    {
+      "id": "reset-one-song",
+      "kind": "reset",
+      "title": "One song, properly",
+      "text": "Not as background. Sit, listen to one song you love all the way through.",
+      "minutes": 4,
+      "moods": ["meh", "low"]
+    },
+    {
+      "id": "reset-desk-stretch",
+      "kind": "reset",
+      "title": "Unfold your shoulders",
+      "text": "Eight small stretches you can do beside your chair, for the neck and back studying tightens.",
+      "minutes": 3,
+      "route": "/calm/stretch"
+    },
+    {
+      "id": "reset-open-window",
+      "kind": "reset",
+      "title": "Open a window",
+      "text": "Cool air and street noise for two minutes. A small change, but it's a change.",
+      "minutes": 2,
+      "moods": ["meh"]
+    },
+
+    {
+      "id": "keep-going-name-it",
+      "kind": "keepGoing",
+      "title": "Notice what's working",
+      "text": "Something about today went right. Worth knowing what, so you can do it again on purpose.",
+      "minutes": 3,
+      "moods": ["calm", "great"]
+    },
+    {
+      "id": "keep-going-protect-the-hour",
+      "kind": "keepGoing",
+      "title": "Protect the good hour",
+      "text": "If there's an hour in your day that reliably helps, guard it like a class you can't miss.",
+      "moods": ["calm", "great"]
+    },
+    {
+      "id": "keep-going-steady-is-enough",
+      "kind": "keepGoing",
+      "title": "Steady counts",
+      "text": "Calm isn't a boring day. It's the thing everything else is built on. Nothing to fix here.",
+      "moods": ["calm"]
+    },
+    {
+      "id": "keep-going-get-ahead-gently",
+      "kind": "keepGoing",
+      "title": "Use the good day kindly",
+      "text": "You've got some energy today. Spend a little on your future self — one small task, then stop.",
+      "minutes": 25,
+      "moods": ["great", "calm"]
+    },
+    {
+      "id": "keep-going-rest-is-part",
+      "kind": "keepGoing",
+      "title": "Rest while it's easy",
+      "text": "Resting on a good day is how you still have something left on a bad one.",
+      "moods": ["calm", "great"]
+    },
+
+    {
+      "id": "savour-letter",
+      "kind": "savour",
+      "title": "Write to a harder day",
+      "text": "Today is a good day to write yourself a letter. You'll get it back when you need it.",
+      "minutes": 5,
+      "moods": ["great"],
+      "route": "/letters"
+    },
+    {
+      "id": "savour-write-it-down",
+      "kind": "savour",
+      "title": "Keep this one",
+      "text": "Write down what made today good, in two lines. You'll want it on a worse day.",
+      "minutes": 5,
+      "moods": ["great"],
+      "route": "/journal/new"
+    },
+    {
+      "id": "savour-tell-someone",
+      "kind": "savour",
+      "title": "Tell someone the good bit",
+      "text": "Saying it out loud makes it last longer. Pick the person who'll actually be pleased.",
+      "minutes": 5,
+      "moods": ["great"]
+    },
+    {
+      "id": "savour-photo",
+      "kind": "savour",
+      "title": "Take one photo",
+      "text": "Of nothing special — the walk home, your desk, the sky. A marker for this feeling.",
+      "minutes": 1,
+      "moods": ["great", "calm"]
+    },
+    {
+      "id": "savour-what-you-did",
+      "kind": "savour",
+      "title": "Give yourself the credit",
+      "text": "Some of today was luck and some of it was you. Which part was you?",
+      "minutes": 3,
+      "moods": ["great"]
+    },
+    {
+      "id": "savour-sit-in-it",
+      "kind": "savour",
+      "title": "Sit in it for a minute",
+      "text": "Before you move on to the next thing. One minute of noticing that right now is alright.",
+      "minutes": 1,
+      "moods": ["great", "calm"]
+    }
+  ]
+}

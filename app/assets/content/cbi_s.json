@@ -1,0 +1,75 @@
+{
+  "instrument": "CBI-S",
+  "instrumentVersion": 1,
+  "source": "Copenhagen Burnout Inventory, Student version (CBI-S), adapted by Campos, J. A. D. B., Carlotto, M. S., & Maroco, J. (2013). See docs/PROJECT_SPEC.md section 18 for the full citation.",
+  "permission": "NOT YET CONFIRMED — the owner must confirm permission for academic use before release. See docs/OWNER_TODO.md.",
+  "wordingVerified": false,
+  "wordingNote": "DRAFT WORDING. These items are plain-language placeholders written from the theme list in spec section 9. They are NOT the published CBI-S items and must not be treated as the instrument. Every item must be replaced with the published English wording from the paper and this flag set to true before release; tools/release_check.sh fails while it is false.",
+  "answers": [
+    { "id": "always", "value": 100 },
+    { "id": "often", "value": 75 },
+    { "id": "sometimes", "value": 50 },
+    { "id": "rarely", "value": 25 },
+    { "id": "never", "value": 0 }
+  ],
+  "scales": [
+    { "id": "personal", "items": [1, 2, 3, 4, 5, 6] },
+    { "id": "studies", "items": [7, 8, 9, 10, 11, 12, 13] },
+    { "id": "classmates", "items": [14, 15, 16, 17, 18, 19] },
+    { "id": "teachers", "items": [20, 21, 22, 23, 24, 25] }
+  ],
+  "reversedItems": [10],
+  "items": [
+    { "number": 1, "scale": "personal", "en": "How often do you feel tired?", "ur": "آپ کتنی بار تھکن محسوس کرتے ہیں؟" },
+    { "number": 2, "scale": "personal", "en": "How often are you physically exhausted?", "ur": "آپ کتنی بار جسمانی طور پر نڈھال ہوتے ہیں؟" },
+    { "number": 3, "scale": "personal", "en": "How often are you emotionally exhausted?", "ur": "آپ کتنی بار جذباتی طور پر نڈھال ہوتے ہیں؟" },
+    { "number": 4, "scale": "personal", "en": "How often do you think \"I can't take it anymore\"?", "ur": "آپ کتنی بار سوچتے ہیں کہ \"اب مجھ سے اور نہیں ہوتا\"؟" },
+    { "number": 5, "scale": "personal", "en": "How often do you feel worn out?", "ur": "آپ کتنی بار خود کو تھکا ہارا محسوس کرتے ہیں؟" },
+    { "number": 6, "scale": "personal", "en": "How often do you feel weak and prone to getting ill?", "ur": "آپ کتنی بار خود کو کمزور اور بیمار پڑنے کے قریب محسوس کرتے ہیں؟" },
+    { "number": 7, "scale": "studies", "en": "Do you feel worn out at the end of a day of studying?", "ur": "کیا پڑھائی کے دن کے اختتام پر آپ تھکے ہارے ہوتے ہیں؟" },
+    { "number": 8, "scale": "studies", "en": "Are you exhausted in the morning at the thought of another day of studying?", "ur": "کیا صبح پڑھائی کے ایک اور دن کے خیال سے ہی آپ نڈھال ہو جاتے ہیں؟" },
+    { "number": 9, "scale": "studies", "en": "Do you feel that every hour of studying is tiring for you?", "ur": "کیا آپ کو لگتا ہے کہ پڑھائی کا ہر گھنٹہ آپ کے لیے تھکا دینے والا ہے؟" },
+    { "number": 10, "scale": "studies", "reversed": true, "en": "Do you have enough energy for family and friends during your free time?", "ur": "کیا فارغ وقت میں آپ کے پاس گھر والوں اور دوستوں کے لیے کافی توانائی ہوتی ہے؟" },
+    { "number": 11, "scale": "studies", "en": "Are your studies emotionally exhausting?", "ur": "کیا آپ کی پڑھائی جذباتی طور پر نڈھال کر دینے والی ہے؟" },
+    { "number": 12, "scale": "studies", "en": "Do your studies frustrate you?", "ur": "کیا آپ کی پڑھائی آپ کو جھنجھلاہٹ میں ڈالتی ہے؟" },
+    { "number": 13, "scale": "studies", "en": "Do you feel burnt out because of your studies?", "ur": "کیا آپ پڑھائی کی وجہ سے خود کو تھک کر چور محسوس کرتے ہیں؟" },
+    { "number": 14, "scale": "classmates", "en": "Do you find it hard to work with your classmates?", "ur": "کیا آپ کو اپنے ہم جماعتوں کے ساتھ کام کرنا مشکل لگتا ہے؟" },
+    { "number": 15, "scale": "classmates", "en": "Does it drain your energy to work with your classmates?", "ur": "کیا ہم جماعتوں کے ساتھ کام کرنا آپ کی توانائی نچوڑ لیتا ہے؟" },
+    { "number": 16, "scale": "classmates", "en": "Does it frustrate you to work with your classmates?", "ur": "کیا ہم جماعتوں کے ساتھ کام کرنا آپ کو جھنجھلاہٹ میں ڈالتا ہے؟" },
+    { "number": 17, "scale": "classmates", "en": "Do you feel that you give more than you get back from your classmates?", "ur": "کیا آپ کو لگتا ہے کہ آپ ہم جماعتوں سے جتنا پاتے ہیں اُس سے زیادہ دیتے ہیں؟" },
+    { "number": 18, "scale": "classmates", "en": "Are you tired of working with your classmates?", "ur": "کیا آپ ہم جماعتوں کے ساتھ کام کرتے کرتے تنگ آ چکے ہیں؟" },
+    { "number": 19, "scale": "classmates", "en": "Do you wonder how long you can keep working with your classmates?", "ur": "کیا آپ سوچتے ہیں کہ آپ ہم جماعتوں کے ساتھ اور کتنا عرصہ چل سکیں گے؟" },
+    { "number": 20, "scale": "teachers", "en": "Do you find it hard to work with your teachers?", "ur": "کیا آپ کو اپنے اساتذہ کے ساتھ کام کرنا مشکل لگتا ہے؟" },
+    { "number": 21, "scale": "teachers", "en": "Does it drain your energy to work with your teachers?", "ur": "کیا اساتذہ کے ساتھ کام کرنا آپ کی توانائی نچوڑ لیتا ہے؟" },
+    { "number": 22, "scale": "teachers", "en": "Does it frustrate you to work with your teachers?", "ur": "کیا اساتذہ کے ساتھ کام کرنا آپ کو جھنجھلاہٹ میں ڈالتا ہے؟" },
+    { "number": 23, "scale": "teachers", "en": "Do you feel that you give more than you get back from your teachers?", "ur": "کیا آپ کو لگتا ہے کہ آپ اساتذہ سے جتنا پاتے ہیں اُس سے زیادہ دیتے ہیں؟" },
+    { "number": 24, "scale": "teachers", "en": "Are you tired of working with your teachers?", "ur": "کیا آپ اساتذہ کے ساتھ کام کرتے کرتے تنگ آ چکے ہیں؟" },
+    { "number": 25, "scale": "teachers", "en": "Do you wonder how long you can keep working with your teachers?", "ur": "کیا آپ سوچتے ہیں کہ آپ اساتذہ کے ساتھ اور کتنا عرصہ چل سکیں گے؟" }
+  ],
+  "steps": {
+    "personal": [
+      { "id": "p-sleep", "en": "Pick one night this week and go to bed thirty minutes earlier. Just one.", "ur": "اِس ہفتے ایک رات چُنیں اور آدھا گھنٹہ پہلے سو جائیں۔ صرف ایک رات۔" },
+      { "id": "p-walk", "en": "Step outside for ten minutes without your phone.", "ur": "دس منٹ کے لیے فون کے بغیر باہر نکلیں۔" },
+      { "id": "p-food", "en": "Eat one proper meal today sitting down, not while working.", "ur": "آج ایک کھانا بیٹھ کر کھائیں، کام کرتے ہوئے نہیں۔" },
+      { "id": "p-doctor", "en": "If you have been getting ill often, book the campus clinic. Being run down is physical too.", "ur": "اگر آپ بار بار بیمار پڑ رہے ہیں تو کیمپس کلینک میں وقت لیں۔ تھکن جسم پر بھی اثر کرتی ہے۔" }
+    ],
+    "studies": [
+      { "id": "s-one", "en": "Choose the single most urgent thing and let the rest wait until it is done.", "ur": "سب سے ضروری ایک کام چُنیں اور باقی سب کو اُس کے مکمل ہونے تک رکنے دیں۔" },
+      { "id": "s-break", "en": "Work in one 25-minute block, then stop for five. Not a whole evening at once.", "ur": "پچیس منٹ کا ایک بلاک کام کریں، پھر پانچ منٹ رُکیں۔ پوری شام ایک ساتھ نہیں۔" },
+      { "id": "s-ask", "en": "Ask one teacher or senior what can safely be dropped this week.", "ur": "کسی ایک استاد یا سینئر سے پوچھیں کہ اِس ہفتے کیا چھوڑا جا سکتا ہے۔" },
+      { "id": "s-boundary", "en": "Set an hour tonight when studying stops, and keep it even if the work is not finished.", "ur": "آج رات ایک وقت طے کریں جب پڑھائی رُک جائے گی، اور کام ادھورا ہو تب بھی اُس پر قائم رہیں۔" }
+    ],
+    "classmates": [
+      { "id": "c-one", "en": "Find the one person in your class who is easiest to be around and sit with them.", "ur": "اپنی کلاس میں وہ ایک شخص ڈھونڈیں جس کے ساتھ بیٹھنا سب سے آسان ہے، اور اُن کے ساتھ بیٹھیں۔" },
+      { "id": "c-split", "en": "In the next group task, say out loud which part you will do, and only that part.", "ur": "اگلے گروپ کام میں کھل کر بتائیں کہ آپ کون سا حصہ کریں گے، اور صرف وہی حصہ۔" },
+      { "id": "c-alone", "en": "Do one piece of work alone this week. Not everything has to be a group.", "ur": "اِس ہفتے ایک کام اکیلے کریں۔ ہر چیز گروپ میں کرنا ضروری نہیں۔" },
+      { "id": "c-outside", "en": "Spend an hour with someone who is not from your course.", "ur": "ایک گھنٹہ کسی ایسے شخص کے ساتھ گزاریں جو آپ کے کورس سے نہیں ہے۔" }
+    ],
+    "teachers": [
+      { "id": "t-write", "en": "Write down what you actually need from a teacher before you next speak to them.", "ur": "اگلی بار بات کرنے سے پہلے لکھ لیں کہ آپ کو استاد سے اصل میں کیا چاہیے۔" },
+      { "id": "t-office", "en": "Go to one office hour with one question. Five minutes is enough.", "ur": "ایک سوال لے کر ایک آفس آور میں جائیں۔ پانچ منٹ کافی ہیں۔" },
+      { "id": "t-advisor", "en": "If one teacher is the problem, your adviser or department office is who to tell.", "ur": "اگر مسئلہ کسی ایک استاد کا ہے تو یہ بات اپنے ایڈوائزر یا شعبے کے دفتر کو بتائیں۔" },
+      { "id": "t-separate", "en": "A grade is about a piece of work, not about you. Say that to yourself once today.", "ur": "گریڈ ایک کام کے بارے میں ہے، آپ کے بارے میں نہیں۔ آج ایک بار یہ خود سے کہیں۔" }
+    ]
+  }
+}

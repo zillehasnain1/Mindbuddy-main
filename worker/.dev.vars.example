@@ -1,0 +1,12 @@
+# Copy to .dev.vars for local development. .dev.vars is git-ignored.
+# Nothing in this file is a secret in the example form — fill in your own values.
+
+# The Firebase project ID an ID token must have been issued for.
+# This is not a secret; it appears in the mobile app too.
+FIREBASE_PROJECT_ID=your-firebase-project-id
+
+# A random string used to salt the hash of a user ID before it is written to D1,
+# so the rate-limit table cannot be linked back to an account.
+# THIS IS A SECRET. Generate one with: openssl rand -hex 32
+# In production set it with: wrangler secret put USER_ID_SALT
+USER_ID_SALT=

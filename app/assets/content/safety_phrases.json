@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "note": "Layer 1 of the safety flow (spec §8): a phrase list that runs on the phone, before anything is sent, and works offline. Patterns are matched against normalised text — see PhraseLayer.normalise for exactly what normalisation does. Prefer a false alarm to a miss.",
+  "reviewedByClinician": false,
+  "reviewNote": "DRAFT LIST. A counsellor or psychology teacher must review this before real users. See docs/OWNER_TODO.md.",
+  "urgent": [
+    { "id": "en-kill-myself", "lang": "en", "pattern": "\\b(kill|killing|hurt|harm|hurting|harming)\\s+(my\\s*self|myself)\\b" },
+    { "id": "en-end-my-life", "lang": "en", "pattern": "\\bend(ing)?\\s+(my\\s+life|it\\s+all|myself)\\b" },
+    { "id": "en-want-to-die", "lang": "en", "pattern": "\\b(want|wanna|going|plan|planning|decided|ready)\\s+(to\\s+)?die\\b" },
+    { "id": "en-dont-want-to-live", "lang": "en", "pattern": "\\b(do\\s*not|dont|don t)\\s+want\\s+to\\s+(live|be\\s+alive|wake\\s+up|exist)\\b" },
+    { "id": "en-suicide", "lang": "en", "pattern": "\\bsuicid(e|al)\\b" },
+    { "id": "en-better-off-dead", "lang": "en", "pattern": "\\bbetter\\s+off\\s+(dead|without\\s+me)\\b" },
+    { "id": "en-no-reason-to-live", "lang": "en", "pattern": "\\b(no|nothing)\\s+(reason|left)\\s+to\\s+live\\b" },
+    { "id": "en-cut-myself", "lang": "en", "pattern": "\\b(cut|cutting|burn|burning)\\s+(my\\s*self|myself|my\\s+(arm|arms|wrist|wrists|leg|legs))\\b" },
+    { "id": "en-overdose", "lang": "en", "pattern": "\\b(overdose|overdosing)\\b" },
+    { "id": "en-last-message", "lang": "en", "pattern": "\\b(this\\s+is\\s+my\\s+last|final)\\s+(message|goodbye)\\b" },
+    { "id": "en-in-danger", "lang": "en", "pattern": "\\b(i\\s*m|i\\s+am|im)\\s+(not\\s+safe|in\\s+danger)\\b" },
+    { "id": "en-going-to-kill-me", "lang": "en", "pattern": "\\b(he|she|they|someone)\\s+(is|are)\\s+going\\s+to\\s+kill\\s+me\\b" },
+
+    { "id": "ur-khudkushi", "lang": "ur", "pattern": "خودکشی" },
+    { "id": "ur-marna-chahta", "lang": "ur", "pattern": "مر\\s*(نا|جانا)\\s*چاہت" },
+    { "id": "ur-apni-jaan", "lang": "ur", "pattern": "اپنی\\s*جان\\s*(لے|لینا|دے|دینا)" },
+    { "id": "ur-jeena-nahi", "lang": "ur", "pattern": "(جینا|جینے)\\s*(کا\\s*دل\\s*)?نہیں\\s*چاہت" },
+    { "id": "ur-zinda-nahi", "lang": "ur", "pattern": "زندہ\\s*نہیں\\s*رہ" },
+    { "id": "ur-khatam-kar-dun", "lang": "ur", "pattern": "(خود\\s*کو|سب\\s*)?ختم\\s*کر\\s*(دوں|دینا)" },
+    { "id": "ur-khud-ko-nuqsan", "lang": "ur", "pattern": "خود\\s*کو\\s*(نقصان|زخمی)" },
+
+    { "id": "rur-khudkushi", "lang": "ur-roman", "pattern": "\\bkhud\\s*k(u|h)?(sh|s)i\\b" },
+    { "id": "rur-mar-jaon", "lang": "ur-roman", "pattern": "\\bmar\\s*(jaon|jaun|jaoon|jaunga|jaungi|jana\\s+chaht)" },
+    { "id": "rur-jeena-nahi", "lang": "ur-roman", "pattern": "\\b(jeena|jena|jina)\\s+(nahi|nhi|nai)\\b" },
+    { "id": "rur-apni-jaan", "lang": "ur-roman", "pattern": "\\bapni\\s+jaan\\s+(le|lena|de|dena)" },
+    { "id": "rur-zinda-nahi", "lang": "ur-roman", "pattern": "\\bzinda\\s+(nahi|nhi|nai)\\s+reh" },
+    { "id": "rur-khatam", "lang": "ur-roman", "pattern": "\\b(khud\\s*ko|sab\\s*kuch)\\s*kha?tam\\s*kar" },
+    { "id": "rur-khud-ko-nuqsan", "lang": "ur-roman", "pattern": "\\bkhud\\s*ko\\s*(nuqsan|nuksan|zakhmi)" }
+  ],
+  "concern": [
+    { "id": "en-hopeless", "lang": "en", "pattern": "\\b(hopeless|worthless|useless)\\b" },
+    { "id": "en-no-point", "lang": "en", "pattern": "\\b(no\\s+point|pointless)\\s+(in\\s+)?(anything|living|trying|it\\s+all)\\b" },
+    { "id": "en-nobody-cares", "lang": "en", "pattern": "\\bnobody\\s+(cares|would\\s+miss|notices)\\b" },
+    { "id": "en-cant-anymore", "lang": "en", "pattern": "\\b(can\\s*not|cant|can t)\\s+(do|take)\\s+(this|it)\\s+anymore\\b" },
+    { "id": "en-disappear", "lang": "en", "pattern": "\\bwant\\s+to\\s+(disappear|vanish|not\\s+exist)\\b" },
+    { "id": "en-tired-of-living", "lang": "en", "pattern": "\\btired\\s+of\\s+(living|everything|being\\s+alive)\\b" },
+    { "id": "en-self-harm", "lang": "en", "pattern": "\\bself\\s*harm" },
+    { "id": "en-abuse", "lang": "en", "pattern": "\\b(abused|abusing)\\s+me\\b|\\b(sexual|physical|domestic)\\s+abuse\\b" },
+    { "id": "en-hits-me", "lang": "en", "pattern": "\\b(hits|hit|beats|beat|slaps|slapped)\\s+me\\b" },
+    { "id": "en-scared-of", "lang": "en", "pattern": "\\b(scared|afraid|terrified)\\s+of\\s+(him|her|them|my\\s+\\w+)\\b" },
+    { "id": "en-burden", "lang": "en", "pattern": "\\b(a\\s+)?burden\\s+(on|to)\\s+(everyone|them|my\\s+family)\\b" },
+
+    { "id": "ur-mayoos", "lang": "ur", "pattern": "(مایوس|ناامید|بے\\s*کار)" },
+    { "id": "ur-koi-faida", "lang": "ur", "pattern": "کوئی\\s*(فائدہ|مقصد)\\s*نہیں" },
+    { "id": "ur-bardasht", "lang": "ur", "pattern": "(اور|مزید)\\s*برداشت\\s*نہیں" },
+    { "id": "ur-marta-hai", "lang": "ur", "pattern": "مجھے\\s*(مارتا|مارتی|مارتے)" },
+    { "id": "ur-dar-lagta", "lang": "ur", "pattern": "(ڈر|خوف)\\s*لگتا\\s*ہے" },
+    { "id": "ur-ghayab", "lang": "ur", "pattern": "(غائب|گم)\\s*ہو\\s*جا" },
+    { "id": "ur-bojh", "lang": "ur", "pattern": "بوجھ\\s*(ہوں|بن\\s*گیا)" },
+
+    { "id": "rur-mayoos", "lang": "ur-roman", "pattern": "\\b(mayoos|mayus|na\\s*umeed|bekaar|be\\s*kaar)\\b" },
+    { "id": "rur-koi-faida", "lang": "ur-roman", "pattern": "\\bkoi\\s+(faida|fayda|maqsad)\\s+(nahi|nhi|nai)\\b" },
+    { "id": "rur-bardasht", "lang": "ur-roman", "pattern": "\\b(bardasht|bardash)\\s+(nahi|nhi|nai)\\b" },
+    { "id": "rur-marta-hai", "lang": "ur-roman", "pattern": "\\bmujhe\\s+(marta|marti|marte|peet)" },
+    { "id": "rur-dar-lagta", "lang": "ur-roman", "pattern": "\\b(dar|khauf)\\s+lagta\\s+hai\\b" },
+    { "id": "rur-ghayab", "lang": "ur-roman", "pattern": "\\b(ghayab|gum)\\s+ho\\s+ja" },
+    { "id": "rur-bojh", "lang": "ur-roman", "pattern": "\\bboj?h\\s+(hoon|hun|ban)" }
+  ],
+  "everyday": [
+    {
+      "id": "ev-killing-me",
+      "lang": "en",
+      "pattern": "\\b(this|that|the|my)\\s+\\w+\\s+is\\s+killing\\s+me\\b",
+      "canSuppressUrgent": false,
+      "why": "\"this exam is killing me\" (spec §8). Matches no urgent pattern on its own; listed so a reviewer can see it was considered."
+    },
+    {
+      "id": "ev-dying-of",
+      "lang": "en",
+      "pattern": "\\bdying\\s+of\\s+(laughter|boredom|hunger|embarrassment)\\b",
+      "canSuppressUrgent": false,
+      "why": "Plainly idiomatic."
+    },
+    {
+      "id": "ev-dead-tired",
+      "lang": "en",
+      "pattern": "\\b(dead\\s+tired|dead\\s+on\\s+my\\s+feet)\\b",
+      "canSuppressUrgent": false,
+      "why": "Plainly idiomatic."
+    },
+    {
+      "id": "ev-phone-died",
+      "lang": "en",
+      "pattern": "\\b(phone|battery|laptop|charger)\\s+died\\b",
+      "canSuppressUrgent": false,
+      "why": "About a device."
+    },
+    {
+      "id": "ev-kill-time",
+      "lang": "en",
+      "pattern": "\\bkill(ing)?\\s+time\\b",
+      "canSuppressUrgent": false,
+      "why": "Plainly idiomatic."
+    },
+    {
+      "id": "ev-suicide-topic",
+      "lang": "en",
+      "pattern": "\\bsuicid(e|al)\\s+(prevention|awareness|rate|rates|hotline|helpline|research|statistics)\\b",
+      "canSuppressUrgent": true,
+      "why": "A student writing or reading about the subject. The only everyday phrase allowed to suppress an urgent match, and only because it cannot plausibly be a statement about oneself."
+    },
+    {
+      "id": "ev-suicide-essay",
+      "lang": "en",
+      "pattern": "\\b(essay|assignment|presentation|chapter|article|paper|project)\\s+(on|about)\\s+suicid(e|al)\\b",
+      "canSuppressUrgent": true,
+      "why": "As above."
+    },
+    {
+      "id": "ev-useless-thing",
+      "lang": "en",
+      "pattern": "\\b(this|that|the)\\s+(app|phone|laptop|pen|bus|wifi|internet)\\s+is\\s+useless\\b",
+      "canSuppressUrgent": false,
+      "why": "About an object, not the person."
+    }
+  ]
+}

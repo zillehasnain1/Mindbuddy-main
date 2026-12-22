@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "6651191611",
+    "project_id": "mind-buddy-72f70",
+    "storage_bucket": "mind-buddy-72f70.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:6651191611:android:fcd54e5b6c1890ab73571e",
+        "android_client_info": {
+          "package_name": "pk.mindbuddy.mindbuddy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3hwsC8_wIUgpS3XuQlYnWZZZAFhPUcb0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

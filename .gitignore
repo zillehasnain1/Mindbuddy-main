@@ -1,0 +1,74 @@
+# ---- Secrets: never commit ----
+*.jks
+*.keystore
+key.properties
+service-account*.json
+*-service-account.json
+serviceAccountKey*.json
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.p8
+*.p12
+*.mobileprovision
+# Cloudflare
+worker/.wrangler/
+.wrangler/
+# Firebase client config (google-services.json, GoogleService-Info.plist, firebase_options.dart)
+# is committed: it is not a secret, and the app does not compile without it.
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# ---- Flutter / Dart ----
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/.packages
+app/coverage/
+**/*.g.dart
+**/*.freezed.dart
+**/failures/
+.dart_tool/
+build/
+
+# ---- Android ----
+app/android/.gradle/
+app/android/local.properties
+app/android/app/release/
+app/android/captures/
+app/android/.cxx/
+
+# ---- iOS ----
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework/
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
+app/ios/Podfile.lock
+
+# ---- Node / Worker ----
+node_modules/
+worker/node_modules/
+worker/dist/
+worker/.dev.vars
+*.tsbuildinfo
+
+# ---- Editors / OS ----
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+*.swp
+
+# ---- Local toolchain ----
+/.tool-env

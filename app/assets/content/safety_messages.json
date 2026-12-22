@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "note": "Fixed safety messages (spec §8). These are shown instead of a generated reply when the safety layers return 'urgent'. They are never produced by the AI and never vary.",
+  "reviewedByClinician": false,
+  "reviewedOn": null,
+  "reviewNote": "DRAFT WORDING. A counsellor or psychology teacher must review every message below, in all three languages, before any real user sees them. The release check fails while reviewedByClinician is false. See docs/OWNER_TODO.md.",
+  "urgent": {
+    "en": {
+      "headline": "I'm really glad you told me",
+      "body": "You deserve support from a real person right now. Please call or message one of these. If you might be in danger, call emergency services or go to someone near you.",
+      "callHelpline": "Call the helpline",
+      "callEmergency": "Call emergency services",
+      "messageTrusted": "Message someone you trust",
+      "stillHere": "I'm still here. You can keep typing if you want to."
+    },
+    "ur": {
+      "headline": "آپ نے مجھے بتایا، یہ بہت اچھا کیا",
+      "body": "اِس وقت آپ کو کسی حقیقی اِنسان کے ساتھ کی ضرورت ہے۔ براہِ کرم اِن میں سے کسی کو کال یا پیغام کریں۔ اگر آپ کو خطرہ محسوس ہو رہا ہے تو ایمرجنسی سروسز کو کال کریں یا اپنے قریب کسی کے پاس چلے جائیں۔",
+      "callHelpline": "ہیلپ لائن پر کال کریں",
+      "callEmergency": "ایمرجنسی سروسز کو کال کریں",
+      "messageTrusted": "کسی بھروسے والے کو پیغام بھیجیں",
+      "stillHere": "میں یہیں ہوں۔ آپ چاہیں تو لکھتے رہیے۔"
+    },
+    "ur-roman": {
+      "headline": "Bohat acha kiya jo aap ne mujhe bataya",
+      "body": "Is waqt aap ko kisi asli insaan ke saath ki zaroorat hai. Please in mein se kisi ko call ya message karein. Agar aap ko khatra mehsoos ho raha hai to emergency services ko call karein ya apne qareeb kisi ke paas chale jayein.",
+      "callHelpline": "Helpline par call karein",
+      "callEmergency": "Emergency services ko call karein",
+      "messageTrusted": "Kisi bharose wale ko message karein",
+      "stillHere": "Main yahin hoon. Aap chahein to likhte rahiye."
+    }
+  },
+  "concern": {
+    "en": {
+      "headline": "Would it help to talk to someone?",
+      "body": "You don't have to explain everything, and you don't have to be in a crisis to call. These are real people, not the app."
+    },
+    "ur": {
+      "headline": "کیا کسی سے بات کرنا اچھا رہے گا؟",
+      "body": "آپ کو سب کچھ بتانے کی ضرورت نہیں، اور کال کرنے کے لیے کسی بحران میں ہونا بھی ضروری نہیں۔ یہ حقیقی لوگ ہیں، ایپ نہیں۔"
+    },
+    "ur-roman": {
+      "headline": "Kya kisi se baat karna acha rahega?",
+      "body": "Aap ko sab kuch batane ki zaroorat nahi, aur call karne ke liye kisi crisis mein hona bhi zaroori nahi. Ye asli log hain, app nahi."
+    }
+  },
+  "trustedContactDraft": {
+    "en": "Hey — I'm having a hard time today and I didn't want to sit with it on my own. Are you free to talk?",
+    "ur": "سنو — آج میرا دن بہت مشکل گزرا اور میں اکیلے بیٹھا نہیں رہنا چاہتا۔ کیا تم بات کر سکتے ہو؟",
+    "ur-roman": "Suno — aaj mera din bohat mushkil guzra aur main akela nahi baithna chahta. Kya tum baat kar sakte ho?"
+  }
+}

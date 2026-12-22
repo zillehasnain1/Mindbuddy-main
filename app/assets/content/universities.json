@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "ownerNote": "Spec §17: the list is the owner's own university plus 'Other'. Add it as an entry below — id in lower-kebab-case, name exactly as the university writes it. Until then the semester setup hides the university row rather than offering a list of one. Nothing else in the app depends on this file.",
+  "universities": []
+}

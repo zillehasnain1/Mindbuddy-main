@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mindbuddy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Logging is deliberately minimal. Spec §8: never log bodies, tokens or
+  // model output — only status, duration and an error code.
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+
+  "ai": {
+    "binding": "AI"
+  },
+
+  // D1 holds daily message counts and nothing else: a salted hash of the user
+  // ID, the UTC date and a count. No message text, ever.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mindbuddy",
+      "database_id": "bf98fe8b-6b32-4a1a-9cdd-ed54508bc8ae",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "vars": {
+    // Not secrets. The Firebase project ID also appears in the mobile app.
+    "FIREBASE_PROJECT_ID": "mind-buddy-72f70",
+
+    // Kept in config so the model can be swapped after the comparison in
+    // worker/eval, without a code change (spec §8).
+    "CHAT_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "CLASSIFIER_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+
+    // Limits (spec §8).
+    "DAILY_MESSAGE_LIMIT": "30",
+    "BURST_PER_MINUTE": "6",
+    "MAX_REPLY_TOKENS": "160",
+    "MAX_REPLY_TOKENS_NIGHT": "90",
+    "TEMPERATURE": "0.7"
+  },
+
+  // USER_ID_SALT is a secret and is NOT listed here.
+  // Set it with: wrangler secret put USER_ID_SALT
+
+  "triggers": {
+    // Clears rate-limit rows older than two days (spec §8).
+    "crons": ["17 3 * * *"]
+  }
+}
